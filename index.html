@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d18">
+<title>For My Babbu ❤️</title>
+
+<style>
+:root{
+  --bg:#130d16;
+  --panel:#211522;
+  --rose:#f3a9bd;
+  --cream:#fff1e8;
+  --muted:#cbb8c5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  overflow-x:hidden;
+  background:radial-gradient(circle at 50% 0,#462039 0,#130d16 42rem);
+  color:var(--cream);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.7;
+}
+.wrap{width:min(920px,92%);margin:auto}
+section{padding:76px 0;position:relative}
+.hero{
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:48px 0;
+  position:relative;
+  overflow:hidden;
+}
+.kicker{
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--rose);
+  font:12px Arial,sans-serif;
+}
+h1{
+  font-size:clamp(3rem,11vw,6.5rem);
+  line-height:1.02;
+  margin:18px 0;
+  color:#ffe5e9;
+  font-weight:normal;
+}
+h2{
+  font-size:clamp(2rem,6vw,3.2rem);
+  line-height:1.15;
+  font-weight:normal;
+  color:#ffe5e9;
+  margin:0 0 20px;
+}
+h3{line-height:1.3}
+.lead{
+  font-size:clamp(1.1rem,3vw,1.4rem);
+  color:#f6dce5;
+  max-width:680px;
+  margin:0 auto 28px;
+}
+button,.btn{
+  border:1px solid #d98da9;
+  color:#ffe9ef;
+  background:#6f294a;
+  padding:13px 23px;
+  border-radius:999px;
+  font-size:15px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  font-family:inherit;
+  transition:transform .25s,box-shadow .25s;
+}
+button:hover,.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px #f3a9bd35;
+}
+.small{
+  font:12px Arial,sans-serif;
+  color:var(--muted);
+  letter-spacing:.08em;
+}
+.card{
+  background:linear-gradient(145deg,rgba(57,34,56,.92),rgba(31,19,33,.94));
+  border:1px solid rgba(243,169,189,.25);
+  border-radius:24px;
+  padding:clamp(22px,5vw,42px);
+  box-shadow:0 18px 60px #0005;
+}
+.center{text-align:center}
+.heart{color:#f3a9bd}
+.hero-heart{
+  display:inline-block;
+  animation:heartbeat 1.6s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  12%{transform:scale(1.13)}
+  24%{transform:scale(1)}
+  36%{transform:scale(1.1)}
+}
+.timeline{
+  border-left:1px solid #a75c7d;
+  margin:34px 0 0 12px;
+  padding-left:25px;
+}
+.event{position:relative;margin:0 0 30px}
+.event:before{
+  content:"";
+  position:absolute;
+  width:11px;height:11px;
+  border-radius:50%;
+  background:var(--rose);
+  left:-31px;top:9px;
+  box-shadow:0 0 18px #f3a9bd;
+}
+.event h3{
+  font-weight:normal;
+  color:var(--rose);
+  font-size:1.35rem;
+  margin:0;
+}
+.event p{margin:5px 0;color:#ead9e2}
+
+/* Shared memory gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:26px;
+  width:100%;
+}
+.photo{
+  width:100%;
+  aspect-ratio:4/5;
+  border-radius:17px;
+  overflow:hidden;
+  background:#302033;
+  border:1px solid #75465f;
+  display:block;
+  padding:0;
+  position:relative;
+  box-shadow:0 10px 30px #0004;
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  transition:transform .6s ease;
+}
+.photo:hover img{transform:scale(1.045)}
+.photo.wide{
+  grid-column:1/-1;
+  width:100%;
+  aspect-ratio:16/9;
+}
+
+/* Babbu's solo photo section */
+.babbu-section{text-align:center;padding:76px 0}
+.babbu-subtitle{
+  color:var(--rose);
+  font-size:16px;
+  margin-bottom:30px;
+}
+.babbu-gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  max-width:650px;
+  margin:35px auto;
+}
+.babbu-card{
+  position:relative;
+  padding:10px;
+  border-radius:22px;
+  background:linear-gradient(145deg,#f3a9bd,#75405f,#f3a9bd);
+  box-shadow:0 0 25px #f3a9bd40;
+  animation:babbuFloat 3.5s ease-in-out infinite;
+}
+.babbu-card:nth-child(2){animation-delay:1.4s}
+.babbu-card img{
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  display:block;
+  border-radius:16px;
+}
+.babbu-caption{
+  padding:13px 3px 5px;
+  color:#ffe5e9;
+  font-size:16px;
+}
+@keyframes babbuFloat{
+  0%,100%{transform:translateY(0) rotate(-1deg)}
+  50%{transform:translateY(-9px) rotate(1deg)}
+}
+.babbu-card:nth-child(2){animation-name:babbuFloatAlt}
+@keyframes babbuFloatAlt{
+  0%,100%{transform:translateY(-4px) rotate(1deg)}
+  50%{transform:translateY(7px) rotate(-1deg)}
+}
+.babbu-heart{
+  font-size:25px;
+  animation:heartBeat 1.5s infinite;
+  display:inline-block;
+}
+.letter p{font-size:1.08rem;color:#f5e5eb}
+.signature{
+  font-size:1.5rem;
+  color:var(--rose);
+  font-style:italic;
+}
+.envelope{
+  max-width:420px;
+  margin:35px auto;
+  padding:45px 20px;
+  text-align:center;
+  border:1px solid #f3a9bd;
+  border-radius:20px;
+  background:linear-gradient(145deg,#48243d,#211522);
+  transition:transform .3s ease,box-shadow .3s ease;
+  box-shadow:0 12px 35px #0004;
+}
+.envelope:hover{
+  transform:translateY(-6px);
+  box-shadow:0 15px 40px #f3a9bd20;
+}
+.envelope-icon{
+  font-size:75px;
+  margin-bottom:15px;
+  animation:envelopeFloat 2.5s ease-in-out infinite;
+}
+@keyframes envelopeFloat{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-8px) rotate(3deg)}
+}
+.envelope h3{
+  color:#ffe5e9;
+  font-weight:normal;
+  font-size:25px;
+}
+.envelope p{color:#f3a9bd}
+.secret-message{
+  display:none;
+  margin-top:25px;
+  padding:25px;
+  border-radius:18px;
+  background:#321b30;
+  border:1px solid #f3a9bd;
+  animation:appear .8s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Floating hearts and sparkles */
+#floating-hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:20;
+}
+.floating-heart{
+  position:absolute;
+  bottom:-45px;
+  opacity:0;
+  color:#f3a9bd;
+  text-shadow:0 0 14px #f3a9bd80;
+  animation:floatUp linear forwards;
+  user-select:none;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0deg) scale(.7);opacity:0}
+  12%{opacity:.75}
+  85%{opacity:.65}
+  100%{transform:translateY(-110vh) rotate(35deg) scale(1.25);opacity:0}
+}
+.sparkle{
+  position:absolute;
+  color:#ffe1ec;
+  font-size:14px;
+  animation:twinkle 2s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.25;transform:scale(.7)}
+  50%{opacity:1;transform:scale(1.3)}
+}
+footer{
+  text-align:center;
+  padding:36px 0 55px;
+  color:#cbb8c5;
+  font-size:13px;
+}
+.reveal-hearts{
+  font-size:27px;
+  letter-spacing:8px;
+  margin:14px 0;
+  animation:heartbeat 1.8s infinite;
+}
+@media(max-width:560px){
+  section{padding:55px 0}
+  .gallery{gap:9px}
+  .photo{border-radius:13px}
+  .photo.wide{aspect-ratio:4/3}
+  .card{border-radius:19px}
+  .babbu-gallery{gap:12px}
+  .babbu-caption{font-size:13px}
+  .babbu-card{padding:7px;border-radius:17px}
+  .babbu-card img{border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+.babbu-video-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 650px;
+  margin: 35px auto;
+}
+
+.babbu-video-card {
+  padding: 9px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f3a9bd, #75405f, #f3a9bd);
+  box-shadow: 0 0 25px #f3a9bd50;
+  animation: babbuFloat 3.5s ease-in-out infinite,
+             babbuVideoGlow 3s ease-in-out infinite alternate;
+}
+
+.babbu-video-card:nth-child(2) {
+  animation-delay: 1.3s, .7s;
+}
+
+.babbu-video-card video {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  border-radius: 15px;
+  background: #211522;
+}
+
+.video-caption {
+  text-align: center;
+  color: #ffe5e9;
+  padding: 12px 3px 5px;
+}
+
+@keyframes babbuVideoGlow {
+  from { box-shadow: 0 0 12px #f3a9bd40; }
+  to { box-shadow: 0 0 35px #f3a9bd90; }
+}
+
+@media(max-width:480px) {
+  .babbu-video-gallery {
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="floating-hearts" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">21 October — 21 November · Our first month</div>
+    <h1>For My<br><span class="heart hero-heart">Babbu ❤️</span></h1>
+    <p class="lead">
+      A little place on the internet for the girl who turned one random
+      Snapchat connection into one of my favourite stories. 🥹
+    </p>
+    
+    <p class="small" style="margin-top:26px">MADE WITH LOVE, JUST FOR YOU 💗</p>
+    <div class="reveal-hearts" aria-hidden="true">♡ ♥ ♡</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HER TWO SOLO PHOTOS -->
+<section class="babbu-section">
+  <div class="kicker">My favourite girl in this world 🌷</div>
+  <h2>My Pretty Babbu 🥹❤️</h2>
+  <p class="babbu-subtitle">How can someone be this cute? 🥺</p>
+
+  <div class="babbu-gallery">
+    <div class="babbu-card">
+      <img src="assets/babbu1.jpeg" alt="My beautiful Babbu">
+      <div class="babbu-caption">My prettiest girl 🌷</div>
+    </div>
+
+    <div class="babbu-card">
+      <img src="assets/babbu2.png" alt="My favourite person">
+      <div class="babbu-caption">My forever favourite ❤️</div>
+    </div>
+
+     <div class="babbu-card">
+      <img src="assets/babbu3.jpeg" alt="My favourite person">
+      <div class="babbu-caption">My cutest little happiness 🥺</div>
+    </div>
+
+     <div class="babbu-card">
+      <img src="assets/babbu4.jpeg" alt="My favourite person">
+      <div class="babbu-caption">The prettiest view of my world 🦋</div>
+    </div>
+  </div>
+
+  <p style="color:#f3a9bd;font-size:17px">
+    <span class="babbu-heart">💕</span>
+    I wish I could look at you instead of missing you through a screen.
+    <span class="babbu-heart">💕</span>
+  </p>
+</section>
+
+
+<section id="our-story">
+  <div class="center">
+    <div class="kicker">A little coincidence, a beautiful destiny ✨</div>
+    <h2>Our Beginning ❤️</h2>
+    <p style="color:var(--muted)">Some stories begin without a plan. Ours began with a snap.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="event">
+      <h3>One Random Snapchat 👻</h3>
+      <p>Neither of us knew that one little connection would turn into something this special.</p>
+    </div>
+
+    <div class="event">
+      <h3>The Unexpected Connection 💬</h3>
+      <p>One conversation became another, and suddenly talking to you became my favourite part of the day.</p>
+    </div>
+
+    <div class="event">
+      <h3>From Screens to Memories 🌃</h3>
+      <p>Mumbai gave us moments beyond messages and calls — memories that will always have a special place in my heart.</p>
+    </div>
+
+    <div class="event">
+      <h3>21 October — Our Day ❤️</h3>
+      <p>The day we officially became us. A date I'll always keep close to my heart.</p>
+    </div>
+
+    <div class="event">
+      <h3>21 November — Chapter Two 🥹</h3>
+      <p>Our first month together. One little milestone, with a lifetime of memories still waiting for us.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- YOUR SHARED PHOTOS -->
+<section>
+  <div class="center">
+    <div class="kicker">Little moments, big memories 📸</div>
+    <h2>Our Memory Wall ❤️</h2>
+    <p class="lead">Every picture holds a little piece of our story.</p>
+  </div>
+
+  <div class="gallery">
+    <div class="photo">
+      <img src="assets/1.jpeg" alt="Our memory one">
+    </div>
+    <div class="photo">
+      <img src="assets/7.jpeg" alt="Our memory two">
+    </div>
+    <div class="photo wide">
+      <img src="assets/9.jpeg" alt="Our favourite memory">
+    </div>
+    <div class="photo">
+      <img src="assets/3.jpeg" alt="Our memory three">
+    </div>
+    <div class="photo">
+      <img src="assets/4.jpeg" alt="Our memory four">
+    </div>
+  </div>
+</section>
+
+<!-- YOUR COMPLETE PERSONAL LOVE LETTER -->
+<section>
+  <div class="center">
+    <div class="kicker">A letter from my heart to yours 💌</div>
+    <h2>My Babbu, ❤️</h2>
+  </div>
+
+  <div class="card letter">
+    <p>
+      Sometimes I think about how beautifully unexpected our story is.
+      Ek random Snapchat connection, and the first impression?
+      You literally thought I was a red flag. 😂 Who knew that one day
+      the same girl would become someone I couldn't imagine my life without?
+    </p>
+
+    <p>
+      From those initial snaps to endless conversations, from waiting
+      for each other's messages to those long calls, from slowly getting
+      attached to our Mumbai trip, and finally 21st October, when we made
+      our relationship official. I wish I could go back and tell that
+      first version of us that one day, these two strangers would mean
+      the world to each other. 🥹❤️
+    </p>
+
+    <p>
+      Today, 21st November, it's one month of us, Babbu. Maybe it's just
+      30 days for the world, but for me, it's the beginning of a dream
+      I never want to wake up from.
+    </p>
+
+    <p>
+      I know I'm not perfect, and maybe sometimes I'll make mistakes,
+      but please never think that my love is temporary. I want to be
+      there when you're happy, but even more when you're broken.
+      When you cry, I want to wipe your tears. When you overthink,
+      I want to remind you how precious you are. When the whole world
+      feels against you, I want you to know that you still have someone
+      holding your hand.
+    </p>
+
+    <p>
+      I want to experience the smallest things with you — random evening
+      walks, silly arguments, unexpected surprises, late-night calls,
+      long drives and those moments when we don't even need words to
+      understand each other.
+    </p>
+
+    <p>
+      And Babbu, one day I want us to sit together when we're old,
+      look at our old Snapchat memories and laugh about how you once
+      thought I was a red flag. I want to hold your hand and tell you,
+      "Look, that random Snapchat story became the most beautiful part
+      of my life." ❤️
+    </p>
+
+    <p>
+      I don't want to be just a memory in your life. I want to be the
+      person who stays. I want to see every version of you, grow with
+      you, stand beside you and keep falling in love with you even
+      when we're old and have nothing left to do but sit together
+      and talk about our journey.
+    </p>
+
+    <p>
+      If I could ask life for just one thing, it would be to give me
+      enough time to love you, take care of you and make you feel
+      special every single day.
+    </p>
+
+    <p>Happy one month, my Babbu. ❤️</p>
+
+    <p>
+      From a girl who thought I was a red flag to the girl I want to
+      call my wife someday. From strangers on Snapchat to hopefully
+      two old souls holding hands forever.
+    </p>
+
+    <p>
+      I don't know how many lifetimes exist, but in every single one,
+      I would search for you. And if I found you, I'd fall in love
+      with you all over again.
+    </p>
+
+    <p>
+      I love you, Babbu. Not just for today, not just for this month,
+      but for every tomorrow I am lucky enough to live.
+      Until my very last breath. ❤️🫂♾️
+    </p>
+
+    <p class="signature">
+      Forever yours,<br>
+      Your boy ❤️
+    </p>
+  </div>
+</section>
+
+<section class="center">
+  <div class="kicker">Little moving memories 🎥</div>
+  <h2>My Babbu in Motion 🥹❤️</h2>
+
+  <p class="lead">
+    Even when I miss you, these little moments make you feel closer. 💗
+  </p>
+
+  <div class="babbu-video-gallery">
+
+    <div class="babbu-video-card">
+      <video
+        src="assets/babbu-video1.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        disablepictureinpicture>
+      </video>
+      <div class="video-caption">
+        My cutest happiness 🥺💕
+      </div>
+    </div>
+
+    <div class="babbu-video-card">
+      <video
+        src="assets/babbu-video2.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        disablepictureinpicture>
+      </video>
+      <div class="video-caption">
+        My favourite girl 🌷❤️
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- THE SECRET ENVELOPE -->
+<section class="center">
+  <div class="kicker">One last thing, my love 💗</div>
+  <h2>A Little Something For You ❤️</h2>
+
+  <div class="card">
+    <p>
+      Babbu, before you leave this little website,
+      I have one more thing to tell you. 🥺
+    </p>
+
+    <div class="envelope" id="envelope">
+      <div class="envelope-icon">💌</div>
+      <h3>Open When You Miss Me</h3>
+      <p>There's something from my heart waiting for you...</p>
+      <button id="openLetter">Open My Letter ❤️</button>
+    </div>
+
+    <div class="secret-message" id="secretMessage">
+      <div class="reveal-hearts">💗 💕 💗</div>
+      <h2 style="font-size:28px">My Forever Person ❤️</h2>
+
+      <p>
+        Babbu, I wish I could come through this screen,
+        hug you tightly and never let go.
+      </p>
+
+      <p>
+        Distance may keep us apart today, but it will
+        never change how much you mean to me.
+      </p>
+
+      <p>
+        If life gives me a thousand chances to choose
+        someone, I'll choose you a thousand times.
+      </p>
+
+      <p>
+        I don't know what tomorrow holds, but I hope
+        every tomorrow has you in it.
+      </p>
+
+      <h3 style="color:#f3a9bd">
+        Will you stay my Babbu forever? 🥺❤️
+      </h3>
+
+      <p class="signature">Yours until my last breath. ♾️</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Made for Kritika, from far away but with a very full heart.
+  <span class="heart">♥</span><br>
+  <span class="small">P.S. The red-flag review is still under appeal. 😂</span>
+</footer>
+
+<script>
+// Gentle floating hearts in the background
+(function(){
+  const container = document.getElementById("floating-hearts");
+  const symbols = ["♡","♥","💕","💗","✨"];
+
+  function createHeart(){
+    const heart = document.createElement("span");
+    heart.className = "floating-heart";
+    heart.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (14 + Math.random()*19) + "px";
+    heart.style.animationDuration = (8 + Math.random()*7) + "s";
+    container.appendChild(heart);
+
+    heart.addEventListener("animationend", function(){
+      heart.remove();
+    });
+  }
+
+  // Keep the background gentle rather than filling the screen.
+  setInterval(createHeart, 850);
+})();
+
+// Open the secret letter and send a little burst of hearts
+const openButton = document.getElementById("openLetter");
+const secretMessage = document.getElementById("secretMessage");
+const envelope = document.getElementById("envelope");
+
+openButton.addEventListener("click", function(){
+  secretMessage.style.display = "block";
+  envelope.style.display = "none";
+
+  // A little celebratory heart burst
+  const container = document.getElementById("floating-hearts");
+  for(let i=0;i<18;i++){
+    const heart = document.createElement("span");
+    heart.className = "floating-heart";
+    heart.textContent = ["💗","💕","❤️","✨"][i%4];
+    heart.style.left = (15 + Math.random()*70) + "vw";
+    heart.style.fontSize = (18 + Math.random()*16) + "px";
+    heart.style.animationDuration = (4 + Math.random()*3) + "s";
+    container.appendChild(heart);
+    heart.addEventListener("animationend",()=>heart.remove());
+  }
+
+  secretMessage.scrollIntoView({behavior:"smooth",block:"center"});
+});
+</script>
+</body>
+</html>
+
+
+
